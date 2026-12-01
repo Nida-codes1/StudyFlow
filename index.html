@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | Your Study Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">🌿</span>
+            <div>
+                <h2>StudyFlow</h2>
+                <small>your little study space</small>
+            </div>
+        </div>
+
+        <p class="nav-label">MENU</p>
+        <nav>
+            <a href="#dashboard" class="nav-link active">⌂ &nbsp; Dashboard</a>
+            <a href="#tasks" class="nav-link">☷ &nbsp; My Tasks</a>
+            <a href="#add-task" class="nav-link">＋ &nbsp; Add a Task</a>
+            <a href="#progress" class="nav-link">◷ &nbsp; My Progress</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <span>🌱</span>
+            <h3>Little steps,<br>big progress.</h3>
+            <p>Every task you finish is a step forward.</p>
+        </div>
+
+        <div class="sidebar-footer">Made for your best days ♡</div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="date-label" id="todayDate"></span>
+                <h1 id="greeting">Hello, achiever! ☀️</h1>
+                <p class="subtitle">Let's make today a little more productive.</p>
+            </div>
+            <button class="theme-btn" id="themeBtn">☾</button>
+        </header>
+
+        <section id="dashboard">
+            <div class="welcome-card">
+                <div>
+                    <span class="welcome-tag">YOUR DAILY SPACE ✨</span>
+                    <h2>A fresh day, a fresh start.</h2>
+                    <p>Plan your day, focus on what matters and celebrate every little win.</p>
+                    <a href="#add-task" class="welcome-btn">+ Plan my day</a>
+                </div>
+                <div class="welcome-emoji">☕ 🌿</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Your overview</h2>
+                    <p>A little look at how you're doing.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">📚</span>
+                    <p>Total tasks</p>
+                    <h2 id="totalCount">0</h2>
+                    <small>All your plans</small>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🌼</span>
+                    <p>Completed</p>
+                    <h2 id="completedCount">0</h2>
+                    <small>Look at you go!</small>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⏳</span>
+                    <p>Pending</p>
+                    <h2 id="pendingCount">0</h2>
+                    <small>Still on your list</small>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">📅</span>
+                    <p>Upcoming</p>
+                    <h2 id="upcomingCount">0</h2>
+                    <small>Future deadlines</small>
+                </div>
+            </div>
+        </section>
+
+        <section id="progress" class="progress-card">
+            <div class="progress-info">
+                <div>
+                    <span class="eyebrow">YOUR JOURNEY</span>
+                    <h2>Progress looks good on you 🌱</h2>
+                    <p>Keep going. Every completed task counts.</p>
+                </div>
+                <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+            <p class="progress-caption" id="progressText">Let's get started!</p>
+        </section>
+
+        <section id="add-task" class="form-card">
+            <div class="section-heading">
+                <div>
+                    <h2 id="formHeading">Add a new task ✍️</h2>
+                    <p>Put your plans into action.</p>
+                </div>
+            </div>
+
+            <form id="taskForm">
+                <input type="hidden" id="editId">
+
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="taskTitle">What do you need to do?</label>
+                        <input id="taskTitle" type="text"
+                            placeholder="e.g. Complete Java assignment"
+                            required maxlength="100">
+                    </div>
+
+                    <div class="field">
+                        <label for="subject">Subject</label>
+                        <input id="subject" type="text"
+                            placeholder="e.g. Java, Mathematics" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="taskType">Task type</label>
+                        <select id="taskType">
+                            <option>Assignment</option>
+                            <option>Homework</option>
+                            <option>Exam</option>
+                            <option>Study Session</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="deadline">Due date</label>
+                        <input id="deadline" type="date" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="High">High</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="submitBtn">
+                        + Add Task
+                    </button>
+                    <button type="button" class="cancel-btn"
+                        id="cancelBtn" hidden>Cancel edit</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="tasks" class="tasks-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Your task list 📋</h2>
+                    <p>Everything you need, all in one place.</p>
+                </div>
+                <span class="task-total" id="listCount">0 tasks</span>
+            </div>
+
+            <div class="filters">
+                <input type="search" id="searchInput"
+                    placeholder="🔍 Search tasks...">
+
+                <select id="statusFilter">
+                    <option value="All">All statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <select id="subjectFilter">
+                    <option value="All">All subjects</option>
+                </select>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+        </section>
+
+        <footer>
+            <p>Made with 🌿 and a little ambition. Keep blooming!</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
